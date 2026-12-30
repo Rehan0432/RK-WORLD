@@ -1,0 +1,31 @@
+.rag-wrap{max-width:1100px;margin:0 auto;padding:36px 24px 60px}
+.rag-grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.rag-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rag-card h3{margin:0 0 12px;font-family:Manrope;font-size:15px}
+.rag-drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 14px;border:1.5px dashed var(--line);border-radius:12px;text-align:center;font-size:12px;color:var(--muted);cursor:pointer}
+.rag-drop input{display:none}
+.rag-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:12px}
+.rag-btn:disabled{opacity:.5;cursor:not-allowed}
+.rag-btn.full{width:100%;margin-top:12px}
+.rag-status{font-size:12px;margin-top:10px;color:var(--muted);line-height:1.5}
+.rag-status.error{color:#b4432f}
+.rag-docs{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.rag-docs li{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:12px;background:var(--panel2)}
+.rag-docs li.active{border-color:var(--blue)}
+.rag-docs li button.pick{flex:1;text-align:left;background:none;border:0;color:inherit;padding:0;min-width:0}
+.rag-docs li button.pick span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rag-docs li button.pick small{color:var(--muted)}
+.rag-docs li button.del{background:none;border:0;color:var(--muted);padding:4px}
+.rag-chat{display:flex;flex-direction:column;min-height:480px}
+.rag-messages{flex:1;display:flex;flex-direction:column;gap:14px;max-height:520px;overflow:auto;padding:4px 2px 14px}
+.rag-empty{margin:auto;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.rag-msg{max-width:88%;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.65;white-space:pre-wrap}
+.rag-msg.user{align-self:flex-end;background:var(--blue);color:#fff}
+.rag-msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+.rag-sources{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.rag-sources summary{cursor:pointer;font-weight:600}
+.rag-sources p{margin:6px 0 0;white-space:pre-wrap}
+.rag-composer{display:flex;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.rag-composer textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink);font-size:13px}
+.rag-login{text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:860px){.rag-grid{grid-template-columns:1fr}.rag-wrap{padding:24px 16px 50px}}

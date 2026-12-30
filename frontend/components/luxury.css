@@ -1,0 +1,846 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap");
+
+/* ===== RK World: luxury / premium layer (sab pages par lagta hai) ===== */
+:root {
+    --lux-gold: #d8b46a;
+    --lux-gold-soft: #f0dcae;
+    --lux-deep: #0d1c14;
+    --lux-glass: rgba(255, 255, 255, 0.07);
+    --rk-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--lux-gold);
+    color: #10200f;
+}
+
+/* Patli sone ki scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #0d1c14;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#b08d57, #d8b46a);
+    border-radius: 10px;
+}
+
+/* Page ke upar scroll progress line (GSAP chalata hai) */
+.rk-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    z-index: 9999;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, #8f6f3c, #f0dcae, #b08d57);
+    pointer-events: none;
+}
+
+/* Hero ka 3D scene */
+.rk-hero-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+.rk-hero-scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.vx-hero-controls {
+    z-index: 3;
+}
+
+/* Hero: bade serif akshar, sone jaisa italic */
+.vx-hero h1 {
+    letter-spacing: -0.01em;
+    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45);
+}
+.vx-hero h1 em,
+.vx-page-hero h1 em,
+.vx-section h2 em {
+    font-style: italic;
+    background: linear-gradient(100deg, #f0dcae 10%, #d8b46a 50%, #f6e7c4 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.vx-hero-eyebrow,
+.vx-eyebrow {
+    color: var(--lux-gold-soft);
+    font-weight: 500;
+}
+
+/* Section ke heading */
+.vx-section h2,
+.vx-section-head h2 {
+    font-family: var(--rk-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+.vx-section-head h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 2px;
+    margin-top: 16px;
+    background: linear-gradient(90deg, #b08d57, transparent);
+}
+
+/* Buttons */
+.vx-btn,
+.primary-btn {
+    letter-spacing: 0.08em;
+    transition: box-shadow 0.35s ease, background 0.35s ease, transform 0.2s ease;
+}
+.vx-btn.gold,
+.primary-btn {
+    background: linear-gradient(135deg, #b08d57, #e3c585 50%, #b08d57);
+    background-size: 200% 100%;
+    color: #1a2a1e;
+    border: 0;
+    font-weight: 600;
+    box-shadow: 0 10px 30px -10px rgba(176, 141, 87, 0.65);
+}
+.vx-btn.gold:hover,
+.primary-btn:hover {
+    background-position: 100% 0;
+    box-shadow: 0 16px 40px -10px rgba(216, 180, 106, 0.8);
+}
+.vx-btn.ghost {
+    backdrop-filter: blur(10px);
+    background: var(--lux-glass);
+    border: 1px solid rgba(240, 220, 174, 0.5);
+}
+
+/* Cards: patli sone ki line, glass, haath rakhne par upar uthna */
+.vx-dest-card,
+.vx-service,
+.feature-info-card,
+.rv,
+.dir-panel,
+.docs-panel,
+.routemap {
+    border: 1px solid rgba(176, 141, 87, 0.35);
+    box-shadow: 0 24px 60px -34px rgba(10, 22, 15, 0.7);
+    transition: box-shadow 0.45s ease, border-color 0.45s ease;
+    will-change: transform;
+}
+.vx-dest-card:hover,
+.vx-service:hover,
+.feature-info-card:hover {
+    border-color: rgba(216, 180, 106, 0.9);
+    box-shadow: 0 34px 80px -30px rgba(176, 141, 87, 0.55);
+}
+.vx-dest-card {
+    transform-style: preserve-3d;
+}
+.vx-dest-info h3 {
+    font-family: var(--rk-serif);
+    font-size: 30px;
+    font-weight: 500;
+}
+.vx-dest-index {
+    font-family: var(--rk-serif);
+    color: var(--lux-gold-soft);
+}
+
+/* Trust strip */
+.vx-trust li b {
+    font-family: var(--rk-serif);
+    font-size: 40px;
+    font-weight: 500;
+    color: var(--rk-gold-dark);
+}
+
+/* Inputs */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--lux-gold) !important;
+    box-shadow: 0 0 0 3px rgba(216, 180, 106, 0.28);
+}
+
+/* Header: shishe jaisa blur */
+.rk-header {
+    backdrop-filter: blur(14px);
+}
+
+/* Dheere se page khulna */
+.lux-main {
+    animation: luxFade 0.6s ease backwards;
+}
+@keyframes luxFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Dheere chalne wali animation nahi chahiye to band */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .lux-main {
+        animation: none;
+    }
+}
+@media (max-width: 900px) {
+    .vx-trust li b {
+        font-size: 30px;
+    }
+}
+
+/* ================= Phase 2-4: sab pages ================= */
+
+/* Hero jaisi jagah par 3D peeche, text aage */
+.rk-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.rk-ambient canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.rk-app .page-heading,
+.vx-page-hero,
+.rk-auth-visual {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.rk-app .page-heading > *:not(.rk-ambient),
+.vx-page-hero > *:not(.rk-ambient),
+.rk-auth-visual > *:not(.rk-ambient) {
+    position: relative;
+    z-index: 1;
+}
+.rk-app .page-heading h1,
+.vx-page-hero h1 {
+    font-family: var(--rk-serif);
+    font-weight: 500;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+.rk-app .page-heading .eyebrow,
+.vx-page-hero .vx-eyebrow {
+    letter-spacing: 0.34em;
+    font-size: 12px;
+}
+
+/* Header: top bar aur navigation */
+.rk-top {
+    background: linear-gradient(90deg, #0d1c14, #17301f 50%, #0d1c14);
+    letter-spacing: 0.06em;
+}
+.rk-header {
+    border-bottom: 1px solid rgba(216, 180, 106, 0.25);
+}
+.rk-nav a,
+.rk-travel-btn {
+    letter-spacing: 0.08em;
+    position: relative;
+}
+.rk-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: var(--lux-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+.rk-nav a:hover::after {
+    transform: scaleX(1);
+}
+.rk-brand-name {
+    font-family: var(--rk-serif);
+    letter-spacing: 0.04em;
+}
+
+/* Footer: gehra hara, sone ki upar line */
+.rk-footer {
+    background: radial-gradient(1200px 400px at 20% 0%, #1d3a28, #0d1c14 70%);
+    border-top: 2px solid;
+    border-image: linear-gradient(90deg, transparent, #d8b46a, transparent) 1;
+}
+.rk-footer-col h4 {
+    font-family: var(--rk-serif);
+    font-size: 20px;
+    color: var(--lux-gold-soft);
+    letter-spacing: 0.06em;
+}
+.rk-footer-col a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.rk-footer-col a:hover {
+    color: var(--lux-gold-soft);
+    transform: translateX(4px);
+}
+
+/* Login / Register / Forgot */
+.rk-auth {
+    background: linear-gradient(135deg, #f7f4ed, #efe7d3);
+}
+.rk-auth-visual h2 {
+    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.5);
+}
+.rk-auth-form {
+    background: rgba(255, 253, 248, 0.82);
+    backdrop-filter: blur(14px);
+    box-shadow: -30px 0 80px -50px rgba(10, 22, 15, 0.6);
+}
+.rk-auth-form h1 {
+    font-family: var(--rk-serif);
+    font-weight: 500;
+}
+.rk-auth-form input {
+    border-radius: 2px;
+    border: 1px solid rgba(143, 111, 60, 0.4);
+    background: #fffdf8;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.rk-otp-input {
+    letter-spacing: 0.7em;
+    text-align: center;
+    font-size: 24px;
+    font-family: var(--rk-serif);
+}
+
+/* Membership */
+.rk-tier {
+    border: 1px solid rgba(176, 141, 87, 0.4);
+    background: linear-gradient(180deg, #fffdf8, #f5eedd);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.rk-tier:hover {
+    box-shadow: 0 40px 80px -40px rgba(143, 111, 60, 0.7);
+}
+.rk-tier-price {
+    font-family: var(--rk-serif);
+    font-size: 46px;
+    color: var(--rk-gold-dark);
+}
+.rk-tier-flag {
+    background: linear-gradient(135deg, #b08d57, #e3c585);
+    color: #1a2a1e;
+}
+.rk-benefit {
+    border: 1px solid rgba(176, 141, 87, 0.3);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.rk-benefit:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px -30px rgba(143, 111, 60, 0.7);
+}
+.rk-block-head,
+.rk-block h2 {
+    font-family: var(--rk-serif);
+    font-weight: 500;
+}
+
+/* Planner, Profile, Booking, Tools ke forms aur panels */
+.feature-form,
+.booking-panel,
+.feature-list-panel,
+.feature-help-panel,
+.places-finder,
+.tool-list article {
+    border: 1px solid rgba(176, 141, 87, 0.3);
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(247, 241, 226, 0.92));
+    box-shadow: 0 30px 70px -48px rgba(10, 22, 15, 0.65);
+}
+.feature-form h2,
+.booking-panel-title,
+.places-title,
+.docs-panel h3 {
+    font-family: var(--rk-serif);
+    font-weight: 500;
+    font-size: 28px;
+}
+.feature-form input,
+.feature-form select,
+.feature-form textarea,
+.booking-fields-grid input,
+.booking-fields-grid select,
+.tool-row input,
+.tool-row select {
+    border: 1px solid rgba(143, 111, 60, 0.35);
+    border-radius: 2px;
+    background: #fffdf8;
+}
+.tool-list article {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tool-list article:hover {
+    transform: translateX(6px);
+    box-shadow: 0 26px 60px -34px rgba(143, 111, 60, 0.7);
+}
+.rk-link-btn {
+    color: var(--rk-gold-dark);
+    font-weight: 600;
+    border-bottom: 1px solid currentColor;
+}
+.avatar-upload .profile-avatar-preview {
+    border: 2px solid var(--lux-gold);
+    box-shadow: 0 0 0 6px rgba(216, 180, 106, 0.2);
+}
+
+/* Maps: neela Start button bhi sone ke saath achha dikhe */
+.rv-map,
+.leaflet-container {
+    border: 1px solid rgba(176, 141, 87, 0.4);
+    border-radius: 6px;
+}
+.rv-summary b {
+    font-family: var(--rk-serif);
+    font-size: 26px;
+}
+
+/* Kuch loading / status */
+.rk-spinner {
+    border-top-color: var(--lux-gold);
+}
+.inline-status,
+.status-message {
+    border-left: 3px solid var(--lux-gold);
+}
+
+/* =====================================================================
+   PREMIUM (Raffles / Taj jaisa): bada serif, patli lines, khula space
+   ===================================================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* 3D text ka dabba */
+.xt {
+    display: block;
+    width: 100%;
+    margin: 12px auto 18px;
+    font-weight: 500;
+}
+.xt-canvas {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+}
+.xt-canvas canvas {
+    display: block;
+}
+.xt-fallback {
+    display: grid;
+    font-family: var(--rk-serif);
+    font-size: clamp(40px, 7vw, 100px);
+    line-height: 1.05;
+    color: #f7f0e0;
+}
+.xt-dark .xt-fallback {
+    color: #14201a;
+}
+
+/* Custom cursor */
+.rk-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 1px solid #d8b46a;
+    border-radius: 50%;
+    background: rgba(216, 180, 106, 0.18);
+    pointer-events: none;
+    z-index: 10000;
+    opacity: 0;
+    transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, background 0.25s ease;
+}
+.rk-cursor.big {
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+    background: rgba(216, 180, 106, 0.28);
+}
+@media (hover: none) {
+    .rk-cursor {
+        display: none;
+    }
+}
+
+/* ---- Home: hero ---- */
+.pm-hero {
+    background: #0b1610;
+}
+.pm-kenburns .pm-slide {
+    opacity: 0;
+    animation: pmFade 28s infinite, pmZoom 28s infinite;
+}
+@keyframes pmFade {
+    0% { opacity: 0; }
+    4% { opacity: 1; }
+    25% { opacity: 1; }
+    32% { opacity: 0; }
+    100% { opacity: 0; }
+}
+@keyframes pmZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.14); }
+}
+.pm-hero .vx-hero-shade {
+    background:
+        radial-gradient(ellipse at center, rgba(8, 18, 12, 0.18), rgba(8, 18, 12, 0.7) 85%),
+        linear-gradient(180deg, rgba(8, 18, 12, 0.5), rgba(8, 18, 12, 0.15) 45%, rgba(8, 18, 12, 0.85));
+}
+.pm-hero-inner {
+    width: 100%;
+}
+.pm-hero-inner .xt {
+    margin: 18px auto 24px;
+}
+.pm-hero p {
+    max-width: 620px;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.9;
+    color: rgba(247, 240, 224, 0.86);
+}
+.pm-scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 120px;
+    transform: translateX(-50%);
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    color: rgba(247, 240, 224, 0.75);
+    font-size: 11px;
+    letter-spacing: 0.4em;
+}
+.pm-scroll-cue i {
+    display: block;
+    width: 1px;
+    height: 54px;
+    background: linear-gradient(#d8b46a, transparent);
+    transform-origin: top;
+    animation: pmCue 2.2s ease-in-out infinite;
+}
+@keyframes pmCue {
+    0% { transform: scaleY(0); }
+    50% { transform: scaleY(1); }
+    100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---- Statement ---- */
+.pm-statement {
+    padding: clamp(90px, 14vw, 200px) 0;
+    background: var(--rk-ivory);
+    text-align: center;
+}
+.pm-statement p {
+    max-width: 1060px;
+    margin: 28px auto 0;
+    font-family: var(--rk-serif);
+    font-size: clamp(28px, 4vw, 58px);
+    line-height: 1.25;
+    color: #14201a;
+}
+
+/* ---- Horizontal gallery ---- */
+.pm-hscroll {
+    background: #0d1c14;
+    color: #f7f0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    padding: 90px 0 70px;
+    overflow: hidden;
+}
+.pm-hscroll-head {
+    padding: 0 clamp(20px, 6vw, 90px);
+    display: grid;
+    gap: 14px;
+}
+.pm-hscroll-head h2 {
+    font-family: var(--rk-serif);
+    font-weight: 500;
+    font-size: clamp(38px, 5.4vw, 80px);
+    line-height: 1.02;
+    margin: 0;
+}
+.pm-track {
+    display: flex;
+    gap: 36px;
+    padding: 0 clamp(20px, 6vw, 90px);
+    width: max-content;
+}
+.pm-card {
+    width: clamp(260px, 30vw, 440px);
+    color: inherit;
+    text-decoration: none;
+    display: grid;
+    gap: 8px;
+}
+.pm-card-frame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid rgba(216, 180, 106, 0.35);
+}
+.pm-card-frame .pm-card-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.pm-card-num {
+    font-family: var(--rk-serif);
+    color: #d8b46a;
+    font-size: 18px;
+    margin-top: 10px;
+}
+.pm-card h3 {
+    font-family: var(--rk-serif);
+    font-weight: 500;
+    font-size: clamp(30px, 3vw, 46px);
+    margin: 0;
+}
+.pm-card small {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(247, 240, 224, 0.65);
+}
+@media (max-width: 900px) {
+    .pm-hscroll {
+        min-height: 0;
+    }
+    .pm-track {
+        width: auto;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 18px;
+    }
+    .pm-card {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+    }
+}
+
+/* ---- Video band ---- */
+.pm-band {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #0b1610;
+}
+.pm-band-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.pm-band-media video,
+.pm-band-media img,
+.pm-story video,
+.pm-story img {
+    position: absolute;
+    inset: -6% 0;
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+}
+.pm-band-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 18, 12, 0.55), rgba(8, 18, 12, 0.25), rgba(8, 18, 12, 0.7));
+}
+.pm-band-text {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 92vw);
+    text-align: center;
+}
+
+/* ---- Experiences list ---- */
+.pm-exps {
+    background: var(--rk-ivory);
+}
+.pm-exp-list {
+    border-top: 1px solid rgba(143, 111, 60, 0.4);
+}
+.pm-exp {
+    position: relative;
+    display: grid;
+    grid-template-columns: 70px 1.2fr 1.6fr 40px 40px;
+    align-items: center;
+    gap: 22px;
+    padding: 34px 6px;
+    border-bottom: 1px solid rgba(143, 111, 60, 0.4);
+    color: #14201a;
+    text-decoration: none;
+    overflow: hidden;
+    transition: padding 0.5s ease, color 0.4s ease;
+}
+.pm-exp::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #0d1c14;
+    transform: translateY(101%);
+    transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+    z-index: 0;
+}
+.pm-exp > * {
+    position: relative;
+    z-index: 1;
+}
+.pm-exp:hover {
+    color: #f7f0e0;
+    padding-left: 26px;
+    padding-right: 26px;
+}
+.pm-exp:hover::before {
+    transform: translateY(0);
+}
+.pm-exp-no {
+    font-family: var(--rk-serif);
+    color: #b8975a;
+    font-size: 20px;
+}
+.pm-exp-title {
+    font-family: var(--rk-serif);
+    font-size: clamp(30px, 3.6vw, 56px);
+    line-height: 1.05;
+}
+.pm-exp-text {
+    opacity: 0.75;
+    font-weight: 300;
+}
+.pm-exp-arrow {
+    transition: transform 0.4s ease;
+}
+.pm-exp:hover .pm-exp-arrow {
+    transform: translate(6px, -6px);
+    color: #d8b46a;
+}
+@media (max-width: 800px) {
+    .pm-exp {
+        grid-template-columns: 40px 1fr 30px;
+    }
+    .pm-exp-text,
+    .pm-exp-icon {
+        display: none;
+    }
+}
+
+/* ---- Final story ---- */
+.pm-story {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #0b1610;
+    margin-top: 90px;
+}
+.pm-story-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1200px, 92vw);
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+}
+
+/* ---- Search bar premium ---- */
+.vx-search-wrap {
+    margin-top: -70px;
+}
+
+/* ---- Section headings / steps / cards sab jagah premium ---- */
+.vx-section-head h2,
+.vx-ai-band h2 {
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.04;
+}
+.vx-step {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid rgba(143, 111, 60, 0.5);
+    border-radius: 0;
+}
+.vx-step-num {
+    font-family: var(--rk-serif);
+    font-size: 64px;
+    color: rgba(176, 141, 87, 0.5);
+}
+.vx-ai-band {
+    border-radius: 0;
+    background: radial-gradient(900px 400px at 85% 0%, #24402f, #0d1c14 70%);
+    border: 1px solid rgba(216, 180, 106, 0.35);
+}
+.vx-section-alt {
+    background: #efe7d3;
+}
+
+/* Inner page heading me 3D text ke liye jagah */
+.rk-app .page-heading .xt {
+    margin: 8px auto 12px;
+}
+.vx-page-hero .xt {
+    margin: 12px auto 18px;
+}
+
+/* Lenis (smooth scroll) ke saath browser ka apna smooth scroll band */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* overflow-x:hidden pin / sticky ko tod deta tha, clip safe hai */
+.vx,
+.rk-app,
+.rk-main {
+    overflow-x: clip;
+}
+.pin-spacer {
+    background: #0d1c14;
+}

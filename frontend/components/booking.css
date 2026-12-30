@@ -1,0 +1,221 @@
+.bk-back {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(10, 22, 14, 0.72);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.bk-modal {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fffdf7;
+    color: #1f2a23;
+    border: 1px solid #ddd3bb;
+    border-top: 4px solid #b08d57;
+    padding: 30px 28px 26px;
+}
+.bk-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: 0;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #6b6f64;
+}
+.bk-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #8f6f3c;
+}
+.bk-title {
+    margin: 6px 0 14px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: 30px;
+    color: #17301f;
+}
+.bk-steps {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.bk-dot {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ddd3bb;
+    font-size: 12px;
+    color: #6b6f64;
+}
+.bk-dot.on {
+    background: #17301f;
+    color: #fff;
+    border-color: #17301f;
+}
+.bk-muted {
+    color: #5d645c;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 14px;
+}
+.bk-row {
+    display: grid;
+    grid-template-columns: 1fr 64px 96px;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.bk-modal input,
+.bk-modal select {
+    width: 100%;
+    padding: 11px 10px;
+    border: 1px solid #d8ceb4;
+    background: #fff;
+    font: inherit;
+    font-size: 14px;
+    color: #1f2a23;
+}
+.bk-otp {
+    text-align: center;
+    font-size: 26px !important;
+    letter-spacing: 12px;
+    margin-bottom: 12px;
+}
+.bk-fare {
+    background: #faf6ea;
+    border: 1px solid #e8dfc6;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+}
+.bk-route {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #17301f;
+}
+.bk-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid #eee6d2;
+    font-size: 14px;
+}
+.bk-line:last-child {
+    border-bottom: 0;
+}
+.bk-total {
+    font-weight: 700;
+    font-size: 16px;
+    color: #17301f;
+}
+.bk-main {
+    width: 100%;
+    margin-top: 6px;
+    justify-content: center;
+}
+.bk-ghost {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    background: none;
+    border: 1px solid #d8ceb4;
+    cursor: pointer;
+    color: #17301f;
+    font: inherit;
+    font-size: 14px;
+}
+.bk-ghost:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+.bk-error {
+    margin: 8px 0;
+    padding: 10px 12px;
+    background: #fdecea;
+    border: 1px solid #f3c2bd;
+    color: #8c2a20;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.bk-notice {
+    margin: 8px 0 12px;
+    padding: 10px 12px;
+    background: #eef5ea;
+    border: 1px solid #cfe0c6;
+    color: #2d5a22;
+    font-size: 13px;
+}
+.bk-link {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    color: #8f6f3c;
+    font-size: 14px;
+}
+
+html:has(.bk-back) {
+    overflow: hidden !important;
+}
+
+.mb-wrap {
+    padding-bottom: 60px;
+}
+.mb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+.mb-card {
+    background: #fffdf7;
+    border: 1px solid #ddd3bb;
+    border-top: 3px solid #b08d57;
+    padding: 18px 20px;
+    color: #1f2a23;
+}
+.mb-card h3 {
+    margin: 10px 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: 24px;
+    color: #17301f;
+}
+.mb-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.mb-kind {
+    color: #8f6f3c;
+}
+.mb-status.confirmed {
+    color: #2d7a3a;
+}
+.mb-status.cancelled,
+.mb-status.failed {
+    color: #a33a2d;
+}
+.mb-meta {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    color: #4a524a;
+    margin-bottom: 12px;
+}
+.mb-actions {
+    display: grid;
+    gap: 8px;
+}
