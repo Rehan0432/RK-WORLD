@@ -5,7 +5,7 @@
 import NavLink from "./NavLink";
 import BrandLogo from "./BrandLogo";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     Sparkles,
     Menu,
@@ -101,7 +101,7 @@ export default function AppShell({ children }) {
     const [scrolled, setScrolled] = useState(false);
     const [intro, setIntro] = useState(false);
     const [account, setAccount] = useState(false);
-    const [closeTimer, setCloseTimer] = useState(null);
+    const closeTimerRef = useRef(null);
 
     const isHome = path === "/";
     const transparent = isHome && !scrolled && !mobile && !travelOpen && !memberOpen;
@@ -152,22 +152,15 @@ export default function AppShell({ children }) {
                 setMemberOpen(false);
             }
         }
-        function onOver(event) {
-            if (event.target && event.target.closest && !event.target.closest(".rk-dd")) {
-                setTravelOpen(false);
-                setMemberOpen(false);
-            }
-        }
         function onScroll() {
             setTravelOpen(false);
             setMemberOpen(false);
         }
         document.addEventListener("keydown", onKey);
         document.addEventListener("mousedown", onDown);
-        document.addEventListener("mouseover", onOver);
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => {
-            document.removeEventListener("mouseover", onOver);
+            clearTimeout(closeTimerRef.current);
             window.removeEventListener("scroll", onScroll);
             document.removeEventListener("keydown", onKey);
             document.removeEventListener("mousedown", onDown);
@@ -175,18 +168,17 @@ export default function AppShell({ children }) {
     }, []);
 
     function openMenu(which) {
-        clearTimeout(closeTimer);
+        clearTimeout(closeTimerRef.current);
         setTravelOpen(which === "travel");
         setMemberOpen(which === "member");
     }
 
     function closeMenuSoon() {
-        setCloseTimer(
-            setTimeout(() => {
-                setTravelOpen(false);
-                setMemberOpen(false);
-            }, 150),
-        );
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = setTimeout(() => {
+            setTravelOpen(false);
+            setMemberOpen(false);
+        }, 280);
     }
 
     async function signOut() {
@@ -301,13 +293,21 @@ export default function AppShell({ children }) {
                                 className={"rk-travel-btn" + (travelActive || travelOpen ? " active" : "")}
                                 aria-haspopup="true"
                                 aria-expanded={travelOpen}
-                                onClick={() => setTravelOpen(!travelOpen)}
+                                onClick={() => {
+                                    clearTimeout(closeTimerRef.current);
+                                    setMemberOpen(false);
+                                    setTravelOpen((prev) => !prev);
+                                }}
                             >
                                 Journeys{" "}
                                 <ChevronDown size={13} className={travelOpen ? "flip" : ""} />
                             </button>
                             {travelOpen && (
-                                <div className="rk-mega" role="menu">
+                                <div
+                                    className="rk-mega"
+                                    role="menu"
+                                    onMouseEnter={() => openMenu("travel")}
+                                >
                                     <div className="rk-mega-grid">
                                         {travelGroups.map((group) => (
                                             <div key={group.title} className="rk-mega-col">
@@ -354,13 +354,21 @@ export default function AppShell({ children }) {
                                 className={"rk-travel-btn" + (memberActive || memberOpen ? " active" : "")}
                                 aria-haspopup="true"
                                 aria-expanded={memberOpen}
-                                onClick={() => setMemberOpen(!memberOpen)}
+                                onClick={() => {
+                                    clearTimeout(closeTimerRef.current);
+                                    setTravelOpen(false);
+                                    setMemberOpen((prev) => !prev);
+                                }}
                             >
                                 Circle{" "}
                                 <ChevronDown size={13} className={memberOpen ? "flip" : ""} />
                             </button>
                             {memberOpen && (
-                                <div className="rk-mega rk-mega-small" role="menu">
+                                <div
+                                    className="rk-mega rk-mega-small"
+                                    role="menu"
+                                    onMouseEnter={() => openMenu("member")}
+                                >
                                     <div className="rk-mega-col">
                                         <h4>RK World Circle</h4>
                                         {memberLinks.map(([label, href, hint]) => (

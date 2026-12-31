@@ -549,16 +549,17 @@
 
 .rk-mega {
     position: absolute;
-    top: calc(100% + 16px);
+    top: calc(100% + 10px);
     left: 50%;
     transform: translateX(-42%);
     width: min(860px, 92vw);
+    z-index: 120;
     background: #ffffff;
-    border: 1px solid rgba(23, 48, 31, 0.1);
+    border: 1px solid rgba(23, 48, 31, 0.12);
     border-radius: 20px;
-    box-shadow: 0 32px 72px -18px rgba(23, 48, 31, 0.26);
-    overflow: hidden;
-    animation: rkdrop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 32px 72px -18px rgba(23, 48, 31, 0.28);
+    overflow: visible;
+    animation: rkdrop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rk-mega-small {
@@ -597,10 +598,10 @@
 .rk-mega::before {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
+    left: -36px;
+    right: -36px;
     top: -18px;
-    height: 18px;
+    height: 20px;
 }
 
 .rk-mega-grid {
@@ -683,6 +684,7 @@
     padding: 16px 28px;
     background: var(--rk-obsidian);
     color: #fff;
+    border-radius: 0 0 19px 19px;
 }
 
 .rk-mega-foot span {
