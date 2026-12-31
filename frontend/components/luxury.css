@@ -1,11 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
 
-/* ===== RK World: luxury / premium layer (sab pages par lagta hai) ===== */
+/* ===== RK World: Unified Obsidian & Champagne Luxury Layer ===== */
 :root {
-    --lux-gold: #d8b46a;
-    --lux-gold-soft: #f0dcae;
-    --lux-deep: #0d1c14;
-    --lux-glass: rgba(255, 255, 255, 0.07);
+    --lux-gold: #b08d57;
+    --lux-gold-soft: #e6c997;
+    --lux-deep: #17301f;
+    --lux-slate: #21422c;
+    --lux-glass: rgba(255, 255, 255, 0.08);
     --rk-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
 }
 
@@ -14,28 +15,28 @@ html {
 }
 
 body {
-    font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
     background: var(--lux-gold);
-    color: #10200f;
+    color: #17301f;
 }
 
-/* Patli sone ki scrollbar */
+/* Champagne scrollbar */
 ::-webkit-scrollbar {
-    width: 10px;
+    width: 9px;
 }
 ::-webkit-scrollbar-track {
-    background: #0d1c14;
+    background: #17301f;
 }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(#b08d57, #d8b46a);
+    background: linear-gradient(#8f6f3c, #e6c997);
     border-radius: 10px;
 }
 
-/* Page ke upar scroll progress line (GSAP chalata hai) */
+/* Top scroll progress bar */
 .rk-progress {
     position: fixed;
     top: 0;
@@ -48,7 +49,7 @@ body {
     pointer-events: none;
 }
 
-/* Hero ka 3D scene */
+/* Hero 3D scene */
 .rk-hero-scene {
     position: absolute;
     inset: 0;
@@ -60,31 +61,26 @@ body {
     width: 100%;
     height: 100%;
 }
-.vx-hero-controls {
-    z-index: 3;
-}
 
-/* Hero: bade serif akshar, sone jaisa italic */
+/* Expressive display headings */
 .vx-hero h1 {
-    letter-spacing: -0.01em;
-    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45);
+    letter-spacing: -0.015em;
+    text-shadow: 0 8px 44px rgba(0, 0, 0, 0.55);
 }
 .vx-hero h1 em,
 .vx-page-hero h1 em,
 .vx-section h2 em {
     font-style: italic;
-    background: linear-gradient(100deg, #f0dcae 10%, #d8b46a 50%, #f6e7c4 90%);
+    background: linear-gradient(100deg, #f3e0b5 10%, #b08d57 50%, #f6e7c4 90%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 .vx-hero-eyebrow,
 .vx-eyebrow {
-    color: var(--lux-gold-soft);
-    font-weight: 500;
+    font-weight: 700;
 }
 
-/* Section ke heading */
 .vx-section h2,
 .vx-section-head h2 {
     font-family: var(--rk-serif);
@@ -94,39 +90,49 @@ body {
 .vx-section-head h2::after {
     content: "";
     display: block;
-    width: 64px;
+    width: 56px;
     height: 2px;
-    margin-top: 16px;
+    margin-top: 14px;
     background: linear-gradient(90deg, #b08d57, transparent);
 }
+.vx-section-head.center h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
 
-/* Buttons */
+/* Refined interactive buttons */
 .vx-btn,
 .primary-btn {
     letter-spacing: 0.08em;
-    transition: box-shadow 0.35s ease, background 0.35s ease, transform 0.2s ease;
+    transition: box-shadow 0.3s ease, background 0.3s ease, transform 0.2s ease;
 }
 .vx-btn.gold,
 .primary-btn {
-    background: linear-gradient(135deg, #b08d57, #e3c585 50%, #b08d57);
+    background: linear-gradient(135deg, #b08d57, #e6c997 50%, #9e7b45);
     background-size: 200% 100%;
-    color: #1a2a1e;
+    color: #17301f;
     border: 0;
-    font-weight: 600;
-    box-shadow: 0 10px 30px -10px rgba(176, 141, 87, 0.65);
+    font-weight: 700;
+    box-shadow: 0 12px 30px -10px rgba(176, 141, 87, 0.65);
 }
 .vx-btn.gold:hover,
 .primary-btn:hover {
     background-position: 100% 0;
-    box-shadow: 0 16px 40px -10px rgba(216, 180, 106, 0.8);
+    transform: translateY(-1px);
+    box-shadow: 0 18px 40px -10px rgba(230, 201, 151, 0.78);
 }
 .vx-btn.ghost {
-    backdrop-filter: blur(10px);
-    background: var(--lux-glass);
-    border: 1px solid rgba(240, 220, 174, 0.5);
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    color: #fff;
+}
+.vx-btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
 }
 
-/* Cards: patli sone ki line, glass, haath rakhne par upar uthna */
+/* Cards */
 .vx-dest-card,
 .vx-service,
 .feature-info-card,
@@ -134,16 +140,16 @@ body {
 .dir-panel,
 .docs-panel,
 .routemap {
-    border: 1px solid rgba(176, 141, 87, 0.35);
-    box-shadow: 0 24px 60px -34px rgba(10, 22, 15, 0.7);
-    transition: box-shadow 0.45s ease, border-color 0.45s ease;
+    border: 1px solid rgba(23, 48, 31, 0.1);
+    box-shadow: 0 18px 44px -26px rgba(23, 48, 31, 0.2);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
     will-change: transform;
 }
 .vx-dest-card:hover,
 .vx-service:hover,
 .feature-info-card:hover {
-    border-color: rgba(216, 180, 106, 0.9);
-    box-shadow: 0 34px 80px -30px rgba(176, 141, 87, 0.55);
+    border-color: rgba(176, 141, 87, 0.75);
+    box-shadow: 0 28px 60px -24px rgba(23, 48, 31, 0.26);
 }
 .vx-dest-card {
     transform-style: preserve-3d;
@@ -161,56 +167,26 @@ body {
 /* Trust strip */
 .vx-trust li b {
     font-family: var(--rk-serif);
-    font-size: 40px;
-    font-weight: 500;
-    color: var(--rk-gold-dark);
+    font-size: 34px;
+    font-weight: 600;
+    color: #8f6f3c;
 }
 
-/* Inputs */
-input:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: var(--lux-gold) !important;
-    box-shadow: 0 0 0 3px rgba(216, 180, 106, 0.28);
-}
-
-/* Header: shishe jaisa blur */
-.rk-header {
-    backdrop-filter: blur(14px);
-}
-
-/* Dheere se page khulna */
+/* Smooth page enter */
 .lux-main {
-    animation: luxFade 0.6s ease backwards;
+    animation: luxFade 0.5s ease backwards;
 }
 @keyframes luxFade {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-/* Dheere chalne wali animation nahi chahiye to band */
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-    .lux-main {
-        animation: none;
-    }
-}
-@media (max-width: 900px) {
-    .vx-trust li b {
-        font-size: 30px;
-    }
+    html { scroll-behavior: auto; }
+    .lux-main { animation: none; }
 }
 
-/* ================= Phase 2-4: sab pages ================= */
-
-/* Hero jaisi jagah par 3D peeche, text aage */
+/* Ambient 3D canvas containers */
 .rk-ambient {
     position: absolute;
     inset: 0;
@@ -240,138 +216,19 @@ textarea:focus {
 .vx-page-hero h1 {
     font-family: var(--rk-serif);
     font-weight: 500;
-    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-}
-.rk-app .page-heading .eyebrow,
-.vx-page-hero .vx-eyebrow {
-    letter-spacing: 0.34em;
-    font-size: 12px;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* Header: top bar aur navigation */
-.rk-top {
-    background: linear-gradient(90deg, #0d1c14, #17301f 50%, #0d1c14);
-    letter-spacing: 0.06em;
-}
-.rk-header {
-    border-bottom: 1px solid rgba(216, 180, 106, 0.25);
-}
-.rk-nav a,
-.rk-travel-btn {
-    letter-spacing: 0.08em;
-    position: relative;
-}
-.rk-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -6px;
-    height: 1px;
-    background: var(--lux-gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s ease;
-}
-.rk-nav a:hover::after {
-    transform: scaleX(1);
-}
-.rk-brand-name {
-    font-family: var(--rk-serif);
-    letter-spacing: 0.04em;
-}
-
-/* Footer: gehra hara, sone ki upar line */
-.rk-footer {
-    background: radial-gradient(1200px 400px at 20% 0%, #1d3a28, #0d1c14 70%);
-    border-top: 2px solid;
-    border-image: linear-gradient(90deg, transparent, #d8b46a, transparent) 1;
-}
-.rk-footer-col h4 {
-    font-family: var(--rk-serif);
-    font-size: 20px;
-    color: var(--lux-gold-soft);
-    letter-spacing: 0.06em;
-}
-.rk-footer-col a {
-    transition: color 0.3s ease, transform 0.3s ease;
-}
-.rk-footer-col a:hover {
-    color: var(--lux-gold-soft);
-    transform: translateX(4px);
-}
-
-/* Login / Register / Forgot */
-.rk-auth {
-    background: linear-gradient(135deg, #f7f4ed, #efe7d3);
-}
-.rk-auth-visual h2 {
-    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.5);
-}
-.rk-auth-form {
-    background: rgba(255, 253, 248, 0.82);
-    backdrop-filter: blur(14px);
-    box-shadow: -30px 0 80px -50px rgba(10, 22, 15, 0.6);
-}
-.rk-auth-form h1 {
-    font-family: var(--rk-serif);
-    font-weight: 500;
-}
-.rk-auth-form input {
-    border-radius: 2px;
-    border: 1px solid rgba(143, 111, 60, 0.4);
-    background: #fffdf8;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.rk-otp-input {
-    letter-spacing: 0.7em;
-    text-align: center;
-    font-size: 24px;
-    font-family: var(--rk-serif);
-}
-
-/* Membership */
-.rk-tier {
-    border: 1px solid rgba(176, 141, 87, 0.4);
-    background: linear-gradient(180deg, #fffdf8, #f5eedd);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-.rk-tier:hover {
-    box-shadow: 0 40px 80px -40px rgba(143, 111, 60, 0.7);
-}
-.rk-tier-price {
-    font-family: var(--rk-serif);
-    font-size: 46px;
-    color: var(--rk-gold-dark);
-}
-.rk-tier-flag {
-    background: linear-gradient(135deg, #b08d57, #e3c585);
-    color: #1a2a1e;
-}
-.rk-benefit {
-    border: 1px solid rgba(176, 141, 87, 0.3);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-.rk-benefit:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 50px -30px rgba(143, 111, 60, 0.7);
-}
-.rk-block-head,
-.rk-block h2 {
-    font-family: var(--rk-serif);
-    font-weight: 500;
-}
-
-/* Planner, Profile, Booking, Tools ke forms aur panels */
+/* Tool & booking panels */
 .feature-form,
 .booking-panel,
 .feature-list-panel,
 .feature-help-panel,
 .places-finder,
 .tool-list article {
-    border: 1px solid rgba(176, 141, 87, 0.3);
-    background: linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(247, 241, 226, 0.92));
-    box-shadow: 0 30px 70px -48px rgba(10, 22, 15, 0.65);
+    border: 1px solid rgba(23, 48, 31, 0.1);
+    background: #ffffff;
+    box-shadow: 0 22px 54px -32px rgba(23, 48, 31, 0.18);
 }
 .feature-form h2,
 .booking-panel-title,
@@ -381,57 +238,30 @@ textarea:focus {
     font-weight: 500;
     font-size: 28px;
 }
-.feature-form input,
-.feature-form select,
-.feature-form textarea,
-.booking-fields-grid input,
-.booking-fields-grid select,
-.tool-row input,
-.tool-row select {
-    border: 1px solid rgba(143, 111, 60, 0.35);
-    border-radius: 2px;
-    background: #fffdf8;
-}
 .tool-list article {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .tool-list article:hover {
-    transform: translateX(6px);
-    box-shadow: 0 26px 60px -34px rgba(143, 111, 60, 0.7);
-}
-.rk-link-btn {
-    color: var(--rk-gold-dark);
-    font-weight: 600;
-    border-bottom: 1px solid currentColor;
-}
-.avatar-upload .profile-avatar-preview {
-    border: 2px solid var(--lux-gold);
-    box-shadow: 0 0 0 6px rgba(216, 180, 106, 0.2);
+    transform: translateX(4px);
+    box-shadow: 0 20px 44px -26px rgba(23, 48, 31, 0.22);
 }
 
-/* Maps: neela Start button bhi sone ke saath achha dikhe */
 .rv-map,
 .leaflet-container {
-    border: 1px solid rgba(176, 141, 87, 0.4);
-    border-radius: 6px;
+    border: 1px solid rgba(23, 48, 31, 0.14);
+    border-radius: 14px;
 }
 .rv-summary b {
     font-family: var(--rk-serif);
     font-size: 26px;
 }
 
-/* Kuch loading / status */
-.rk-spinner {
-    border-top-color: var(--lux-gold);
-}
 .inline-status,
 .status-message {
     border-left: 3px solid var(--lux-gold);
 }
 
-/* =====================================================================
-   PREMIUM (Raffles / Taj jaisa): bada serif, patli lines, khula space
-   ===================================================================== */
+/* Expressive 3D Text */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -440,8 +270,6 @@ textarea:focus {
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
-
-/* 3D text ka dabba */
 .xt {
     display: block;
     width: 100%;
@@ -461,13 +289,13 @@ textarea:focus {
     font-family: var(--rk-serif);
     font-size: clamp(40px, 7vw, 100px);
     line-height: 1.05;
-    color: #f7f0e0;
+    color: #faf6ea;
 }
 .xt-dark .xt-fallback {
-    color: #14201a;
+    color: #17301f;
 }
 
-/* Custom cursor */
+/* Custom Cursor */
 .rk-cursor {
     position: fixed;
     top: 0;
@@ -475,29 +303,28 @@ textarea:focus {
     width: 14px;
     height: 14px;
     margin: -7px 0 0 -7px;
-    border: 1px solid #d8b46a;
+    border: 1px solid #b08d57;
     border-radius: 50%;
-    background: rgba(216, 180, 106, 0.18);
+    background: rgba(176, 141, 87, 0.16);
     pointer-events: none;
     z-index: 10000;
     opacity: 0;
     transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, background 0.25s ease;
 }
 .rk-cursor.big {
-    width: 54px;
-    height: 54px;
-    margin: -27px 0 0 -27px;
-    background: rgba(216, 180, 106, 0.28);
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    background: rgba(176, 141, 87, 0.24);
 }
 @media (hover: none) {
-    .rk-cursor {
-        display: none;
-    }
+    .rk-cursor { display: none; }
 }
 
-/* ---- Home: hero ---- */
+/* ---- Home: Hero ---- */
 .pm-hero {
-    background: #0b1610;
+    background: #17301f;
+    min-height: 100vh;
 }
 .pm-kenburns .pm-slide {
     opacity: 0;
@@ -512,43 +339,51 @@ textarea:focus {
 }
 @keyframes pmZoom {
     from { transform: scale(1); }
-    to { transform: scale(1.14); }
+    to { transform: scale(1.12); }
 }
 .pm-hero .vx-hero-shade {
     background:
-        radial-gradient(ellipse at center, rgba(8, 18, 12, 0.18), rgba(8, 18, 12, 0.7) 85%),
-        linear-gradient(180deg, rgba(8, 18, 12, 0.5), rgba(8, 18, 12, 0.15) 45%, rgba(8, 18, 12, 0.85));
+        radial-gradient(ellipse at center, rgba(23, 48, 31, 0.2), rgba(23, 48, 31, 0.72) 85%),
+        linear-gradient(180deg, rgba(23, 48, 31, 0.56), rgba(23, 48, 31, 0.18) 45%, rgba(23, 48, 31, 0.88));
 }
 .pm-hero-inner {
     width: 100%;
+    padding-top: 150px;
+    padding-bottom: 195px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 .pm-hero-inner .xt {
-    margin: 18px auto 24px;
+    margin: 16px auto 22px;
 }
 .pm-hero p {
-    max-width: 620px;
-    font-weight: 300;
-    font-size: 17px;
-    line-height: 1.9;
-    color: rgba(247, 240, 224, 0.86);
+    max-width: 610px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400;
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: rgba(250, 247, 242, 0.85);
 }
 .pm-scroll-cue {
     position: absolute;
     left: 50%;
-    bottom: 120px;
+    bottom: 105px;
     transform: translateX(-50%);
     display: grid;
     justify-items: center;
-    gap: 10px;
-    color: rgba(247, 240, 224, 0.75);
-    font-size: 11px;
-    letter-spacing: 0.4em;
+    gap: 8px;
+    color: rgba(250, 247, 242, 0.72);
+    font-size: 10px;
+    letter-spacing: 0.36em;
 }
 .pm-scroll-cue i {
     display: block;
     width: 1px;
-    height: 54px;
-    background: linear-gradient(#d8b46a, transparent);
+    height: 44px;
+    background: linear-gradient(#e6c997, transparent);
     transform-origin: top;
     animation: pmCue 2.2s ease-in-out infinite;
 }
@@ -560,51 +395,59 @@ textarea:focus {
 
 /* ---- Statement ---- */
 .pm-statement {
-    padding: clamp(90px, 14vw, 200px) 0;
-    background: var(--rk-ivory);
+    padding: clamp(84px, 12vw, 170px) 0;
+    background: #faf6ea;
     text-align: center;
 }
 .pm-statement p {
-    max-width: 1060px;
-    margin: 28px auto 0;
+    max-width: 1040px;
+    margin: 26px auto 0;
     font-family: var(--rk-serif);
-    font-size: clamp(28px, 4vw, 58px);
+    font-size: clamp(28px, 3.8vw, 54px);
     line-height: 1.25;
-    color: #14201a;
+    color: #17301f;
 }
 
-/* ---- Horizontal gallery ---- */
+/* ---- Horizontal Gallery ---- */
 .pm-hscroll {
-    background: #0d1c14;
-    color: #f7f0e0;
+    background: #17301f;
+    color: #faf6ea;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 40px;
-    padding: 90px 0 70px;
+    gap: 38px;
+    padding: 86px 0 70px;
     overflow: hidden;
 }
 .pm-hscroll-head {
-    padding: 0 clamp(20px, 6vw, 90px);
-    display: grid;
-    gap: 14px;
+    padding: 0 clamp(20px, 6vw, 84px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
 }
 .pm-hscroll-head h2 {
     font-family: var(--rk-serif);
     font-weight: 500;
-    font-size: clamp(38px, 5.4vw, 80px);
+    font-size: clamp(38px, 5.2vw, 76px);
     line-height: 1.02;
-    margin: 0;
+    margin: 10px 0 0;
+    color: #fff;
+}
+.pm-hscroll-head h2 em {
+    font-style: italic;
+    color: #e6c997;
 }
 .pm-track {
     display: flex;
-    gap: 36px;
-    padding: 0 clamp(20px, 6vw, 90px);
+    gap: 32px;
+    padding: 0 clamp(20px, 6vw, 84px);
     width: max-content;
 }
 .pm-card {
-    width: clamp(260px, 30vw, 440px);
+    width: clamp(265px, 29vw, 420px);
     color: inherit;
     text-decoration: none;
     display: grid;
@@ -614,7 +457,12 @@ textarea:focus {
     position: relative;
     aspect-ratio: 3 / 4;
     overflow: hidden;
-    border: 1px solid rgba(216, 180, 106, 0.35);
+    border-radius: 18px;
+    border: 1px solid rgba(176, 141, 87, 0.28);
+    transition: border-color 0.35s ease, transform 0.35s ease;
+}
+.pm-card:hover .pm-card-frame {
+    border-color: rgba(230, 201, 151, 0.85);
 }
 .pm-card-frame .pm-card-img {
     position: absolute;
@@ -623,47 +471,83 @@ textarea:focus {
     height: 100%;
     object-fit: cover;
 }
+.pm-card-overlay {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+}
+.pm-card-tag {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(23, 48, 31, 0.62);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #faf6ea;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.pm-card-go {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.pm-card:hover .pm-card-go {
+    background: #e6c997;
+    color: #17301f;
+    border-color: #e6c997;
+}
 .pm-card-num {
     font-family: var(--rk-serif);
-    color: #d8b46a;
+    color: #e6c997;
     font-size: 18px;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 .pm-card h3 {
     font-family: var(--rk-serif);
     font-weight: 500;
-    font-size: clamp(30px, 3vw, 46px);
+    font-size: clamp(28px, 2.8vw, 42px);
     margin: 0;
 }
 .pm-card small {
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(247, 240, 224, 0.65);
+    font-size: 11px;
+    color: rgba(250, 247, 242, 0.62);
 }
+
 @media (max-width: 900px) {
-    .pm-hscroll {
-        min-height: 0;
-    }
+    .pm-hscroll { min-height: 0; }
     .pm-track {
         width: auto;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         padding-bottom: 18px;
     }
-    .pm-card {
-        flex: 0 0 78%;
-        scroll-snap-align: start;
-    }
+    .pm-card { flex: 0 0 78%; scroll-snap-align: start; }
 }
 
-/* ---- Video band ---- */
+/* ---- Video Band ---- */
 .pm-band {
     position: relative;
-    min-height: 100vh;
+    min-height: 92vh;
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #0b1610;
+    background: #17301f;
 }
 .pm-band-media {
     position: absolute;
@@ -683,7 +567,7 @@ textarea:focus {
 .pm-band-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(8, 18, 12, 0.55), rgba(8, 18, 12, 0.25), rgba(8, 18, 12, 0.7));
+    background: linear-gradient(180deg, rgba(23, 48, 31, 0.56), rgba(23, 48, 31, 0.28), rgba(23, 48, 31, 0.74));
 }
 .pm-band-text {
     position: relative;
@@ -692,33 +576,33 @@ textarea:focus {
     text-align: center;
 }
 
-/* ---- Experiences list ---- */
+/* ---- Signature Experiences List ---- */
 .pm-exps {
-    background: var(--rk-ivory);
+    background: #faf6ea;
 }
 .pm-exp-list {
-    border-top: 1px solid rgba(143, 111, 60, 0.4);
+    border-top: 1px solid rgba(23, 48, 31, 0.14);
 }
 .pm-exp {
     position: relative;
     display: grid;
-    grid-template-columns: 70px 1.2fr 1.6fr 40px 40px;
+    grid-template-columns: 64px 1.2fr 1.6fr 40px 40px;
     align-items: center;
     gap: 22px;
-    padding: 34px 6px;
-    border-bottom: 1px solid rgba(143, 111, 60, 0.4);
-    color: #14201a;
+    padding: 30px 10px;
+    border-bottom: 1px solid rgba(23, 48, 31, 0.14);
+    color: #17301f;
     text-decoration: none;
     overflow: hidden;
-    transition: padding 0.5s ease, color 0.4s ease;
+    transition: padding 0.45s ease, color 0.35s ease;
 }
 .pm-exp::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: #0d1c14;
+    background: #17301f;
     transform: translateY(101%);
-    transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
     z-index: 0;
 }
 .pm-exp > * {
@@ -726,7 +610,7 @@ textarea:focus {
     z-index: 1;
 }
 .pm-exp:hover {
-    color: #f7f0e0;
+    color: #faf6ea;
     padding-left: 26px;
     padding-right: 26px;
 }
@@ -735,44 +619,43 @@ textarea:focus {
 }
 .pm-exp-no {
     font-family: var(--rk-serif);
-    color: #b8975a;
+    color: #8f6f3c;
     font-size: 20px;
+}
+.pm-exp:hover .pm-exp-no {
+    color: #e6c997;
 }
 .pm-exp-title {
     font-family: var(--rk-serif);
-    font-size: clamp(30px, 3.6vw, 56px);
+    font-size: clamp(28px, 3.4vw, 50px);
     line-height: 1.05;
 }
 .pm-exp-text {
-    opacity: 0.75;
-    font-weight: 300;
+    opacity: 0.72;
+    font-weight: 400;
+    font-size: 14.5px;
 }
 .pm-exp-arrow {
-    transition: transform 0.4s ease;
+    transition: transform 0.35s ease;
 }
 .pm-exp:hover .pm-exp-arrow {
-    transform: translate(6px, -6px);
-    color: #d8b46a;
+    transform: translate(5px, -5px);
+    color: #e6c997;
 }
 @media (max-width: 800px) {
-    .pm-exp {
-        grid-template-columns: 40px 1fr 30px;
-    }
-    .pm-exp-text,
-    .pm-exp-icon {
-        display: none;
-    }
+    .pm-exp { grid-template-columns: 40px 1fr 30px; }
+    .pm-exp-text, .pm-exp-icon { display: none; }
 }
 
-/* ---- Final story ---- */
+/* ---- Final Story ---- */
 .pm-story {
     position: relative;
-    min-height: 100vh;
+    min-height: 92vh;
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #0b1610;
-    margin-top: 90px;
+    background: #17301f;
+    margin-top: 84px;
 }
 .pm-story-inner {
     position: relative;
@@ -784,63 +667,40 @@ textarea:focus {
     gap: 10px;
 }
 
-/* ---- Search bar premium ---- */
 .vx-search-wrap {
-    margin-top: -70px;
+    margin-top: -78px;
 }
 
-/* ---- Section headings / steps / cards sab jagah premium ---- */
 .vx-section-head h2,
 .vx-ai-band h2 {
-    font-size: clamp(38px, 5vw, 72px);
-    line-height: 1.04;
+    font-size: clamp(36px, 4.8vw, 66px);
+    line-height: 1.05;
 }
 .vx-step {
-    background: transparent;
-    border: 0;
-    border-top: 1px solid rgba(143, 111, 60, 0.5);
-    border-radius: 0;
+    background: #ffffff;
+    border: 1px solid rgba(23, 48, 31, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 18px 40px -24px rgba(23, 48, 31, 0.14);
 }
 .vx-step-num {
     font-family: var(--rk-serif);
-    font-size: 64px;
-    color: rgba(176, 141, 87, 0.5);
+    font-size: 56px;
+    color: rgba(176, 141, 87, 0.34);
 }
 .vx-ai-band {
-    border-radius: 0;
-    background: radial-gradient(900px 400px at 85% 0%, #24402f, #0d1c14 70%);
-    border: 1px solid rgba(216, 180, 106, 0.35);
+    border-radius: 26px;
+    background: radial-gradient(820px 380px at 88% 0%, #21422c, #17301f 72%);
+    border: 1px solid rgba(176, 141, 87, 0.3);
 }
 .vx-section-alt {
-    background: #efe7d3;
+    background: #f1ead8;
 }
 
-/* Inner page heading me 3D text ke liye jagah */
-.rk-app .page-heading .xt {
-    margin: 8px auto 12px;
-}
-.vx-page-hero .xt {
-    margin: 12px auto 18px;
-}
+.rk-app .page-heading .xt { margin: 8px auto 12px; }
+.vx-page-hero .xt { margin: 12px auto 18px; }
 
-/* Lenis (smooth scroll) ke saath browser ka apna smooth scroll band */
-html.lenis,
-html.lenis body {
-    height: auto;
-}
-.lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-    overflow: hidden;
-}
-
-/* overflow-x:hidden pin / sticky ko tod deta tha, clip safe hai */
-.vx,
-.rk-app,
-.rk-main {
-    overflow-x: clip;
-}
-.pin-spacer {
-    background: #0d1c14;
-}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.vx, .rk-app, .rk-main { overflow-x: clip; }
+.pin-spacer { background: #17301f; }

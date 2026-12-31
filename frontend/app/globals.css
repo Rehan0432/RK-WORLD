@@ -1,16 +1,16 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap");
 :root {
-    --navy: #071426;
-    --deep: #102a43;
-    --blue: #38bdf8;
-    --purple: #8b5cf6;
+    --navy: #17301f;
+    --deep: #21422c;
+    --blue: #b08d57;
+    --purple: #e6c997;
     --white: #fff;
-    --cloud: #eaf2f8;
-    --ink: #eaf4fc;
-    --muted: #9aafc1;
-    --line: rgba(181, 211, 235, 0.13);
-    --panel: #0c2035;
-    --panel2: #102a43;
+    --cloud: #faf6ea;
+    --ink: #faf6ea;
+    --muted: #b8c2b7;
+    --line: rgba(176, 141, 87, 0.13);
+    --panel: #1b3624;
+    --panel2: #21422c;
 }
 * {
     box-sizing: border-box;
@@ -43,13 +43,13 @@ button {
     color: var(--ink);
 }
 .app.light {
-    --navy: #f4f8fc;
-    --deep: #e5eef7;
-    --ink: #102a43;
-    --muted: #60768b;
-    --line: rgba(16, 42, 67, 0.15);
+    --navy: #faf6ea;
+    --deep: #f1ead8;
+    --ink: #21422c;
+    --muted: #556259;
+    --line: rgba(23, 48, 31, 0.15);
     --panel: #fff;
-    --panel2: #eaf2f8;
+    --panel2: #faf6ea;
     background: var(--navy);
     color: var(--ink);
 }
@@ -60,12 +60,12 @@ button {
     top: 0;
     bottom: 0;
     width: 258px;
-    background: #081a2d;
+    background: #13291a;
     border-right: 1px solid var(--line);
     display: flex;
     flex-direction: column;
     padding: 25px 16px 15px;
-    color: #eaf4fc;
+    color: #faf6ea;
 }
 .logo {
     display: flex;
@@ -82,7 +82,7 @@ button {
 }
 .logo small {
     display: block;
-    color: #718ca4;
+    color: #96a695;
     font-size: 8px;
     letter-spacing: 0.2em;
     margin-top: 4px;
@@ -108,7 +108,7 @@ button {
 }
 .nav-label {
     padding: 0 12px 9px;
-    color: #68849e;
+    color: #8a9a89;
     font-size: 9px;
     letter-spacing: 0.17em;
     text-transform: uppercase;
@@ -121,13 +121,13 @@ button {
     padding: 10px 12px;
     margin: 2px 0;
     border-radius: 8px;
-    color: #9fb4c7;
+    color: #c5cfc3;
     font-size: 12px;
     transition: 0.2s;
 }
 .side-link:hover,
 .side-link.active {
-    background: rgba(56, 189, 248, 0.12);
+    background: rgba(176, 141, 87, 0.12);
     color: #fff;
 }
 .side-link.active {
@@ -145,8 +145,8 @@ button {
 }
 .upgrade-mini {
     padding: 13px;
-    background: linear-gradient(145deg, #123656, #1d3156);
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: linear-gradient(145deg, #1b3824, #264b32);
+    border: 1px solid rgba(176, 141, 87, 0.2);
     border-radius: 10px;
     font-size: 11px;
 }
@@ -156,7 +156,7 @@ button {
     margin-right: 6px;
 }
 .upgrade-mini p {
-    color: #9db4c9;
+    color: #c5cfc3;
     line-height: 1.5;
     margin: 7px 0;
 }
@@ -179,7 +179,7 @@ button {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: #234768;
+    background: #2c5439;
     color: #fff;
     font-weight: 700;
 }
@@ -188,13 +188,13 @@ button {
     display: block;
 }
 .side-user small {
-    color: #7893aa;
+    color: #8a9a89;
     margin-top: 3px;
     font-size: 9px;
 }
 .side-user > a {
     margin-left: auto;
-    color: #8da6ba;
+    color: #a6b5a5;
 }
 .main-area {
     margin-left: 258px;
@@ -276,7 +276,7 @@ button {
     gap: 15px;
     padding: 22px 34px;
     border-top: 1px solid var(--line);
-    color: #66829b;
+    color: #7f8f7e;
     font-size: 9px;
 }
 .content-wrap {
@@ -314,10 +314,10 @@ button {
     gap: 10px;
     align-items: center;
     padding: 12px 15px;
-    background: rgba(56, 189, 248, 0.07);
-    border: 1px solid rgba(56, 189, 248, 0.18);
+    background: rgba(176, 141, 87, 0.07);
+    border: 1px solid rgba(176, 141, 87, 0.18);
     border-radius: 8px;
-    color: #a8dff6;
+    color: #e6c997;
     font-size: 10px;
     margin: 20px 0;
 }
@@ -327,7 +327,7 @@ button {
     min-height: 280px;
     border: 1px solid var(--line);
     border-radius: 15px;
-    background: linear-gradient(110deg, #0e2b46, #12274a 58%, #251e4b);
+    background: linear-gradient(110deg, #1e3c28, #12274a 58%, #251e4b);
     padding: 38px;
     display: flex;
     align-items: center;
@@ -376,7 +376,7 @@ button {
 }
 .primary-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.18);
+    box-shadow: 0 8px 25px rgba(176, 141, 87, 0.18);
 }
 .feature-art {
     width: 250px;
@@ -407,15 +407,15 @@ button {
     border-radius: 28px;
     display: grid;
     place-items: center;
-    background: linear-gradient(145deg, #38bdf8, #8b5cf6);
+    background: linear-gradient(145deg, #b08d57, #e6c997);
     font-size: 39px;
     color: #fff;
-    box-shadow: 0 0 65px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 65px rgba(176, 141, 87, 0.3);
 }
 .floating-tag {
     position: absolute;
     background: #0a1e34;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(176, 141, 87, 0.3);
     padding: 7px 10px;
     border-radius: 6px;
     color: #bdeaff;
@@ -464,7 +464,7 @@ button {
     transition: 0.2s;
 }
 .capability-card:hover {
-    border-color: rgba(56, 189, 248, 0.45);
+    border-color: rgba(176, 141, 87, 0.45);
     transform: translateY(-3px);
 }
 .cap-number {
@@ -497,7 +497,7 @@ button {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    background: rgba(16, 42, 67, 0.35);
+    background: rgba(23, 48, 31, 0.35);
 }
 .provider-panel h3 {
     margin: 7px 0;
@@ -555,8 +555,8 @@ button {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    background: rgba(176, 141, 87, 0.12);
+    border: 1px solid rgba(176, 141, 87, 0.2);
     color: #a8e5ff;
     padding: 10px;
     border-radius: 7px;
@@ -749,7 +749,7 @@ button {
 .form-section-title > span {
     width: 28px;
     height: 28px;
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    border: 1px solid rgba(176, 141, 87, 0.35);
     border-radius: 8px;
     display: grid;
     place-items: center;
@@ -788,8 +788,8 @@ button {
     height: 39px;
     border-radius: 6px;
     border: 1px solid var(--line);
-    background: #081a2d;
-    color: #eaf4fc;
+    background: #13291a;
+    color: #faf6ea;
     padding: 0 10px;
     margin-top: 7px;
     outline: none;
@@ -818,7 +818,7 @@ button {
     display: grid;
     place-items: center;
     border-radius: 15px;
-    background: rgba(56, 189, 248, 0.15);
+    background: rgba(176, 141, 87, 0.15);
     color: var(--blue);
     font-size: 25px;
     margin-bottom: 30px;
@@ -876,7 +876,7 @@ button {
 }
 .map-message {
     padding: 12px;
-    background: rgba(56, 189, 248, 0.07);
+    background: rgba(176, 141, 87, 0.07);
     border-radius: 7px;
     margin-top: 18px;
 }
@@ -905,9 +905,9 @@ button {
     width: 17px;
     height: 17px;
     border: 4px solid white;
-    background: #38bdf8;
+    background: #b08d57;
     border-radius: 50%;
-    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0.2);
+    box-shadow: 0 0 0 8px rgba(176, 141, 87, 0.2);
 }
 .leaflet-container {
     font-family: "DM Sans", sans-serif;
@@ -919,7 +919,7 @@ button {
     min-height: 610px;
     position: relative;
     overflow: hidden;
-    background: #081a2d;
+    background: #13291a;
     display: flex;
     align-items: center;
     padding: 65px 6%;
@@ -942,7 +942,7 @@ button {
             rgba(4, 17, 31, 0.65) 55%,
             rgba(4, 17, 31, 0.18)
         ),
-        linear-gradient(0deg, #071426, transparent 45%);
+        linear-gradient(0deg, #17301f, transparent 45%);
 }
 .hero-content {
     position: relative;
@@ -1019,7 +1019,7 @@ button {
     margin: -1px auto 0;
     position: relative;
     z-index: 3;
-    background: #0c2035;
+    background: #1b3624;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     padding: 24px 6%;
@@ -1123,7 +1123,7 @@ button {
     margin: 10px 6% 60px;
     padding: 50px;
     background: linear-gradient(120deg, #102b47, #1d2750);
-    border: 1px solid rgba(56, 189, 248, 0.17);
+    border: 1px solid rgba(176, 141, 87, 0.17);
     border-radius: 14px;
     display: flex;
     align-items: center;
@@ -1133,12 +1133,12 @@ button {
     width: 190px;
     height: 190px;
     flex-shrink: 0;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(176, 141, 87, 0.3);
     border-radius: 50%;
     display: grid;
     place-items: center;
     box-shadow:
-        0 0 60px rgba(56, 189, 248, 0.12),
+        0 0 60px rgba(176, 141, 87, 0.12),
         inset 0 0 40px rgba(139, 92, 246, 0.12);
 }
 .ai-banner-orb div {
@@ -1147,9 +1147,9 @@ button {
     border-radius: 30px;
     display: grid;
     place-items: center;
-    background: linear-gradient(140deg, #38bdf8, #8b5cf6);
+    background: linear-gradient(140deg, #b08d57, #e6c997);
     font-size: 39px;
-    box-shadow: 0 0 45px rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 45px rgba(176, 141, 87, 0.35);
 }
 .ai-banner h2 {
     font-family: Manrope;
@@ -1685,7 +1685,7 @@ button {
     max-width: 130px;
 }
 .region-select option {
-    color: #102a43;
+    color: #21422c;
 }
 .flight-intro {
     position: fixed;
@@ -1716,7 +1716,7 @@ button {
 .intro-plane {
     position: relative;
     color: #8ee4ff;
-    filter: drop-shadow(0 0 25px #38bdf8);
+    filter: drop-shadow(0 0 25px #b08d57);
     animation: planeTakeoff 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 .plane-smoke {
@@ -1839,7 +1839,7 @@ button {
     50% {
         box-shadow:
             0 12px 40px #1b9fd455,
-            0 0 0 9px #38bdf812;
+            0 0 0 9px #b08d5712;
     }
 }
 .floating-chat {
@@ -1953,7 +1953,7 @@ button {
             rgba(4, 20, 36, 0.56) 55%,
             rgba(4, 20, 36, 0.1)
         ),
-        linear-gradient(0deg, #071426, transparent 35%);
+        linear-gradient(0deg, #17301f, transparent 35%);
 }
 @keyframes heroZoom {
     to {
@@ -2060,7 +2060,7 @@ button {
 .extra-options select {
     width: 100%;
     min-width: 0;
-    background: #102a43;
+    background: #21422c;
     border: 1px solid #ffffff20;
     border-radius: 7px;
     padding: 12px;
@@ -2069,7 +2069,7 @@ button {
     letter-spacing: 0;
 }
 .booking-fields input::placeholder {
-    color: #7893aa;
+    color: #8a9a89;
 }
 .swap-icon {
     align-self: center;

@@ -641,7 +641,7 @@ export default function SeoManager() {
                                 </small>
                                 {/* <span> element: UI ka ek hissa, class "g-url" */}
                                 <span className="g-url">
-                                    rkworld.com
+                                    rkworld.travel
                                     {/* JSX me value dikhate hain: page.path */}
                                     {
                                         // page (upar ke call / list ka hissa)

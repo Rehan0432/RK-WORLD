@@ -828,8 +828,7 @@ export default function ChatInterface() {
                     <div>
                         {/* <b> element: UI ka ek hissa */}
                         <b>
-                            Talk to RK
-                            World
+                            Talk to RK World
                         {/* </b>: ye element yahan band hota hai */}
                         </b>
                         {/* <small> element: UI ka ek hissa */}

@@ -1,16 +1,18 @@
-/* RK World Admin: website jaisa luxury theme (green + gold + ivory) */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* RK World Executive Admin Console: Deep Forest Green + Champagne Gold + Warm Ivory */
 
 :root {
     --gold: #b08d57;
     --gold-dark: #8f6f3c;
     --gold-light: #e6c997;
     --green: #17301f;
-    --green2: #24402f;
-    --ivory: #f7f4ed;
-    --paper: #fffdf8;
-    --ink: #1f2a23;
-    --muted: #6b6f64;
-    --line: #e4dcc8;
+    --green2: #21422c;
+    --ivory: #faf6ea;
+    --paper: #ffffff;
+    --ink: #17301f;
+    --muted: #56635a;
+    --line: rgba(176, 141, 87, 0.28);
     --red: #a13a2a;
 }
 
@@ -22,8 +24,9 @@ body {
     margin: 0;
     background: var(--ivory);
     color: var(--ink);
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    font-size: 15px;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 14.5px;
+    -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -40,8 +43,8 @@ button {
 h1,
 h2,
 h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-weight: 600;
 }
 
 .ad-loading {
@@ -85,15 +88,16 @@ h3 {
 
 .ad-btn {
     display: inline-block;
-    padding: 10px 18px;
+    padding: 10px 20px;
     border: 1px solid var(--green);
     background: transparent;
     color: var(--green);
-    border-radius: 3px;
-    font-size: 13px;
-    letter-spacing: 0.5px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
 }
 
 .ad-btn:hover {
@@ -102,14 +106,15 @@ h3 {
 }
 
 .ad-btn.gold {
-    background: var(--gold);
+    background: linear-gradient(135deg, #b08d57, #e6c997 55%, #9e7b45);
     border-color: var(--gold);
-    color: #fff;
+    color: #17301f;
+    font-weight: 700;
 }
 
 .ad-btn.gold:hover {
-    background: var(--gold-dark);
-    border-color: var(--gold-dark);
+    filter: brightness(1.05);
+    color: #17301f;
 }
 
 .ad-btn.danger {
@@ -175,13 +180,16 @@ h3 {
 
 .ad-login-form {
     background: var(--paper);
-    padding: 60px;
+    padding: 48px 44px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 28px 60px -24px rgba(23, 48, 31, 0.16);
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 16px;
-    max-width: 520px;
-    width: 100%;
+    max-width: 480px;
+    width: 92%;
     margin: auto;
 }
 
@@ -194,17 +202,18 @@ h3 {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
     color: var(--muted);
 }
 
 .ad-login-form input {
-    padding: 12px;
+    padding: 12px 14px;
     border: 1px solid var(--line);
-    background: #fff;
-    border-radius: 3px;
+    background: var(--ivory);
+    border-radius: 10px;
     font-size: 15px;
 }
 
@@ -216,16 +225,17 @@ h3 {
 }
 
 .ad-side {
-    width: 260px;
+    width: 268px;
     flex-shrink: 0;
-    background: var(--green);
+    background: linear-gradient(180deg, #17301f 0%, #102216 100%);
     color: #f4ecd8;
-    padding: 26px 18px;
+    padding: 24px 16px;
     display: flex;
     flex-direction: column;
     position: sticky;
     top: 0;
     height: 100vh;
+    border-right: 1px solid rgba(230, 201, 151, 0.22);
     /* menu lamba ho to sidebar ke andar scroll ho, background na kate */
     overflow-y: auto;
 }
@@ -272,21 +282,24 @@ h3 {
     background: none;
     border: 0;
     color: #cfd6c8;
-    padding: 12px 14px;
-    border-radius: 3px;
-    font-size: 14px;
-    border-left: 2px solid transparent;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.18s ease;
 }
 
 .ad-side nav button:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.08);
     color: #fff;
 }
 
 .ad-side nav button.active {
-    background: rgba(230, 201, 151, 0.12);
+    background: rgba(230, 201, 151, 0.14);
     color: var(--gold-light);
     border-left-color: var(--gold-light);
+    font-weight: 600;
 }
 
 .ad-side-bottom {
@@ -366,22 +379,31 @@ h3 {
     background: var(--paper);
     border: 1px solid var(--line);
     border-top: 3px solid var(--gold);
-    padding: 18px;
+    border-radius: 14px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    box-shadow: 0 12px 30px -20px rgba(23, 48, 31, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ad-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -20px rgba(23, 48, 31, 0.22);
 }
 
 .ad-card span {
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     color: var(--muted);
 }
 
 .ad-card b {
-    font-family: Georgia, serif;
-    font-weight: 400;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
     font-size: 38px;
     color: var(--green);
 }
@@ -395,8 +417,10 @@ h3 {
 .ad-panel {
     background: var(--paper);
     border: 1px solid var(--line);
+    border-radius: 14px;
     padding: 22px;
     margin-bottom: 16px;
+    box-shadow: 0 12px 30px -20px rgba(23, 48, 31, 0.12);
 }
 
 .ad-panel h3 {
@@ -503,10 +527,10 @@ h3 {
 .ad-toolbar input,
 .ad-toolbar select,
 .ad-inline-form input {
-    padding: 10px 12px;
+    padding: 10px 14px;
     border: 1px solid var(--line);
     background: #fff;
-    border-radius: 3px;
+    border-radius: 10px;
     min-width: 200px;
 }
 
@@ -518,7 +542,9 @@ h3 {
 .ad-table-wrap {
     background: var(--paper);
     border: 1px solid var(--line);
+    border-radius: 14px;
     overflow-x: auto;
+    box-shadow: 0 12px 30px -20px rgba(23, 48, 31, 0.12);
 }
 
 .ad-table {
@@ -554,13 +580,14 @@ h3 {
 }
 
 .ad-actions button {
-    padding: 6px 12px;
+    padding: 6px 13px;
     margin-right: 6px;
     background: none;
     border: 1px solid var(--green);
     color: var(--green);
-    border-radius: 3px;
+    border-radius: 999px;
     font-size: 12px;
+    font-weight: 600;
 }
 
 .ad-actions button:hover {
@@ -615,9 +642,11 @@ h3 {
 .ad-message {
     background: var(--paper);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--gold);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
     padding: 18px 20px;
     margin-bottom: 12px;
+    box-shadow: 0 10px 26px -18px rgba(23, 48, 31, 0.12);
 }
 
 .ad-message header {
@@ -674,7 +703,10 @@ h3 {
 .ad-seo-item {
     background: var(--paper);
     border: 1px solid var(--line);
-    margin-bottom: 8px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 22px -16px rgba(23, 48, 31, 0.1);
 }
 
 .ad-seo-head {
